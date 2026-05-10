@@ -1,0 +1,572 @@
+{
+  "info": {
+    "_postman_id": "college-portal-api",
+    "name": "College Portal API",
+    "description": "Complete API collection for College Student Portal",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Student Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"name\": \"Rahul Kumar\",\\n  \"email\": \"rahul@college.edu\",\\n  \"phone\": \"9876543210\",\\n  \"password\": \"SecurePass@123\",\\n  \"password_confirm\": \"SecurePass@123\",\\n  \"branch\": \"CSE\",\\n  \"enrollment_year\": 2024\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/auth/student/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "auth", "student", "register"]
+            }
+          }
+        },
+        {
+          "name": "Student Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"email\": \"rahul@college.edu\",\\n  \"password\": \"SecurePass@123\"\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/auth/student/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "auth", "student", "login"]
+            }
+          }
+        },
+        {
+          "name": "Faculty Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"name\": \"Dr. Priya Sharma\",\\n  \"email\": \"priya@college.edu\",\\n  \"phone\": \"9876543211\",\\n  \"password\": \"SecurePass@123\",\\n  \"password_confirm\": \"SecurePass@123\",\\n  \"department\": \"CSE\",\\n  \"designation\": \"Assistant Prof\"\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/auth/faculty/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "auth", "faculty", "register"]
+            }
+          }
+        },
+        {
+          "name": "Faculty Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"email\": \"priya@college.edu\",\\n  \"password\": \"SecurePass@123\"\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/auth/faculty/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "auth", "faculty", "login"]
+            }
+          }
+        },
+        {
+          "name": "Admin Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"name\": \"Admin User\",\\n  \"email\": \"admin@college.edu\",\\n  \"phone\": \"9876543212\",\\n  \"password\": \"SecurePass@123\",\\n  \"password_confirm\": \"SecurePass@123\",\\n  \"role\": \"SuperAdmin\"\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/auth/admin/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "auth", "admin", "register"]
+            }
+          }
+        },
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"email\": \"admin@college.edu\",\\n  \"password\": \"SecurePass@123\"\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/auth/admin/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "auth", "admin", "login"]
+            }
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"email\": \"rahul@college.edu\"\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/auth/forgot-password",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "auth", "forgot-password"]
+            }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"old_password\": \"SecurePass@123\",\\n  \"new_password\": \"NewPass@123\",\\n  \"new_password_confirm\": \"NewPass@123\"\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/auth/change-password",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "auth", "change-password"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Student Endpoints",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/student/profile",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "student", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"phone\": \"9876543210\",\\n  \"address\": \"123 Main Street\",\\n  \"city\": \"New Delhi\",\\n  \"pincode\": \"110001\"\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/student/profile/update",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "student", "profile", "update"]
+            }
+          }
+        },
+        {
+          "name": "Get Enrollments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/student/enrollments?academic_year=2024-25",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "student", "enrollments"],
+              "query": [
+                {
+                  "key": "academic_year",
+                  "value": "2024-25"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Attendance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/student/attendance",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "student", "attendance"]
+            }
+          }
+        },
+        {
+          "name": "Get Marks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/student/marks?academic_year=2024-25",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "student", "marks"],
+              "query": [
+                {
+                  "key": "academic_year",
+                  "value": "2024-25"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Fees",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/student/fees",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "student", "fees"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Faculty Endpoints",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/faculty/profile",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "faculty", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Get Courses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/faculty/courses",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "faculty", "courses"]
+            }
+          }
+        },
+        {
+          "name": "Mark Attendance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"course_id\": 1,\\n  \"class_date\": \"2024-01-15\",\\n  \"attendance\": [\\n    {\\n      \"student_id\": 1,\\n      \"status\": \"PRESENT\"\\n    },\\n    {\\n      \"student_id\": 2,\\n      \"status\": \"ABSENT\"\\n    }\\n  ]\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/faculty/attendance/mark",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "faculty", "attendance", "mark"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Endpoints",
+      "item": [
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/admin/dashboard",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "admin", "dashboard"]
+            }
+          }
+        },
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/admin/students?branch=CSE",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "admin", "students"],
+              "query": [
+                {
+                  "key": "branch",
+                  "value": "CSE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Faculty",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/admin/faculty",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "admin", "faculty"]
+            }
+          }
+        },
+        {
+          "name": "Get All Subjects",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/admin/subjects",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "admin", "subjects"]
+            }
+          }
+        },
+        {
+          "name": "Create Subject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"subject_code\": \"CS101\",\\n  \"subject_name\": \"Data Structures\",\\n  \"branch\": \"CSE\",\\n  \"semester\": 2,\\n  \"credits\": 4,\\n  \"theory_marks\": 100,\\n  \"practical_marks\": 50\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/admin/subjects/create",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "admin", "subjects", "create"]
+            }
+          }
+        },
+        {
+          "name": "Get Announcements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/admin/announcements",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "admin", "announcements"]
+            }
+          }
+        },
+        {
+          "name": "Create Announcement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\\n  \"title\": \"Mid-Semester Exams Schedule\",\\n  \"description\": \"Mid-semester exams will be held from February 1-10\",\\n  \"target_audience\": \"ALL\",\\n  \"expires_at\": \"2024-02-15\"\\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/admin/announcements/create",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "admin", "announcements", "create"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

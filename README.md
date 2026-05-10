@@ -45,6 +45,17 @@ Then run the backend:
 python manage.py runserver
 ```
 
+#### Recommended shortcut script
+
+If Python or Node are not on your PATH, use the project helper script:
+
+```powershell
+cd c:\Users\yamini\project
+.\run_project.bat
+```
+
+This starts backend and frontend in separate windows using explicit paths.
+
 Backend URL:
 
 - http://localhost:8000
